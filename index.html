@@ -266,6 +266,64 @@
   .cert-text .name{font-weight:600;font-size:0.98rem;margin-bottom:2px;}
   .cert-text .issuer{color:var(--text-muted);font-size:0.86rem;font-family:var(--font-mono);}
 
+  /* Certification cards (redesigned) */
+  .cert-cards-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:22px;
+  }
+  .cert-card{
+    background:#fff;border:1px solid var(--border-soft);border-radius:var(--radius);
+    padding:32px 26px;text-align:center;
+    box-shadow:0 1px 2px rgba(16,24,40,0.04);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .cert-card:hover{transform:translateY(-4px);box-shadow:0 16px 30px -12px rgba(16,24,40,0.14);}
+  .cert-card-icon{
+    width:64px;height:64px;border-radius:50%;
+    background:rgba(47,111,237,0.1);
+    display:flex;align-items:center;justify-content:center;
+    margin:0 auto 18px;
+  }
+  .cert-card-icon svg{width:30px;height:30px;color:var(--blue-500);}
+  .cert-card h3{font-size:1.05rem;font-weight:700;margin-bottom:8px;letter-spacing:-0.01em;}
+  .cert-stars{color:#f5a623;font-size:0.95rem;letter-spacing:3px;margin-bottom:10px;}
+  .cert-card .subtitle{
+    color:var(--blue-500);font-weight:600;font-size:0.9rem;
+    margin-bottom:10px;display:block;
+  }
+  .cert-card p{color:var(--text-muted);font-size:0.87rem;}
+
+  /* Contact form */
+  .contact-form{max-width:720px;margin:36px auto 0;text-align:left;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+  .form-input, .form-textarea{
+    width:100%;padding:15px 18px;border-radius:10px;border:none;
+    font-family:var(--font-body);font-size:0.95rem;
+    background:#fff;color:var(--text-dark);
+  }
+  .form-input:focus, .form-textarea:focus{
+    outline:2px solid var(--blue-500);outline-offset:1px;
+  }
+  .form-textarea{min-height:150px;resize:vertical;margin-bottom:22px;display:block;}
+  .form-input::placeholder, .form-textarea::placeholder{color:#94a3b8;}
+  .form-submit-wrap{text-align:center;}
+  .form-submit{
+    font-family:var(--font-body);font-size:0.95rem;font-weight:600;
+    background:var(--blue-500);color:#fff;border:none;cursor:pointer;
+    padding:14px 34px;border-radius:10px;
+    box-shadow:0 8px 20px -6px rgba(47,111,237,0.6);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .form-submit:hover{transform:translateY(-2px);box-shadow:0 12px 26px -6px rgba(47,111,237,0.7);}
+  .contact-or{
+    text-align:center;color:var(--text-on-navy-muted);font-size:0.85rem;
+    margin:36px 0 24px;position:relative;
+  }
+
+  @media (max-width:600px){
+    .form-row{grid-template-columns:1fr;gap:0;}
+  }
+
   /* Contact / Footer */
   .contact{
     background:var(--navy-950);color:#fff;text-align:center;
@@ -485,30 +543,48 @@
   <div class="section-inner">
     <span class="eyebrow">Certifications</span>
     <h2 class="section-title">Certifications</h2>
-    <div class="cert-list">
-      <div class="cert-item">
-        <div class="cert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-2 5 4-2 4 2-2-5M9 11a3 3 0 1 0 6 0 3 3 0 0 0-6 0z"></path></svg></div>
-        <div class="cert-text"><div class="name">Deloitte Data Analytics Virtual Experience</div><div class="issuer">Forage — Jul 2026</div></div>
+    <div class="cert-cards-grid">
+      <div class="cert-card">
+        <div class="cert-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-2 5 4-2 4 2-2-5M9 11a3 3 0 1 0 6 0 3 3 0 0 0-6 0z"></path></svg></div>
+        <h3>Deloitte (Forage)</h3>
+        <div class="cert-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <span class="subtitle">Data Analytics Virtual Experience</span>
+        <p>Completed practical job-simulation tasks in data analysis, dashboarding, and forensic technology scenarios.</p>
       </div>
-      <div class="cert-item">
-        <div class="cert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-2 5 4-2 4 2-2-5M9 11a3 3 0 1 0 6 0 3 3 0 0 0-6 0z"></path></svg></div>
-        <div class="cert-text"><div class="name">Essentials of Data Visualization using MS Excel</div><div class="issuer">UniAthena (Acacia University Professional Development) — Jun 2026</div></div>
+      <div class="cert-card">
+        <div class="cert-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M9 12l2 2 4-4"></path></svg></div>
+        <h3>UniAthena</h3>
+        <div class="cert-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <span class="subtitle">Data Visualization using MS Excel</span>
+        <p>Built interactive Excel dashboards and charts to turn raw datasets into clear visual stories.</p>
       </div>
-      <div class="cert-item">
-        <div class="cert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-2 5 4-2 4 2-2-5M9 11a3 3 0 1 0 6 0 3 3 0 0 0-6 0z"></path></svg></div>
-        <div class="cert-text"><div class="name">Level Up Cybersecurity with Generative AI</div><div class="issuer">IBM SkillsBuild — May 2026</div></div>
+      <div class="cert-card">
+        <div class="cert-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.2 1.3 2.6-.4 1 2.4 2.4 1-.4 2.6L21.2 11l-1.4 2.3.4 2.6-2.4 1-1 2.4-2.6-.4L12 20.2l-2.2-1.3-2.6.4-1-2.4-2.4-1 .4-2.6L2.8 11l1.4-2.3-.4-2.6 2.4-1 1-2.4 2.6.4L12 2z"></path><path d="M9 12l2 2 4-4"></path></svg></div>
+        <h3>IBM SkillsBuild</h3>
+        <div class="cert-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <span class="subtitle">Cybersecurity with Generative AI</span>
+        <p>Explored how generative AI tools support and strengthen modern cybersecurity practices.</p>
       </div>
-      <div class="cert-item">
-        <div class="cert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-2 5 4-2 4 2-2-5M9 11a3 3 0 1 0 6 0 3 3 0 0 0-6 0z"></path></svg></div>
-        <div class="cert-text"><div class="name">Introduction to Data Science</div><div class="issuer">Infosys Springboard — May 2026</div></div>
+      <div class="cert-card">
+        <div class="cert-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-2 5 4-2 4 2-2-5M9 11a3 3 0 1 0 6 0 3 3 0 0 0-6 0z"></path></svg></div>
+        <h3>Infosys Springboard</h3>
+        <div class="cert-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <span class="subtitle">Introduction to Data Science</span>
+        <p>Covered foundational data science concepts, statistical methods, and end-to-end analysis pipelines.</p>
       </div>
-      <div class="cert-item">
-        <div class="cert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-2 5 4-2 4 2-2-5M9 11a3 3 0 1 0 6 0 3 3 0 0 0-6 0z"></path></svg></div>
-        <div class="cert-text"><div class="name">Frontend Development Internship</div><div class="issuer">Prodesk IT &amp; Engineering Services</div></div>
+      <div class="cert-card">
+        <div class="cert-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M9 12l2 2 4-4"></path></svg></div>
+        <h3>Prodesk IT &amp; Engineering</h3>
+        <div class="cert-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <span class="subtitle">Frontend Development Internship</span>
+        <p>Hands-on internship building responsive, production-ready web interfaces in an Agile team.</p>
       </div>
-      <div class="cert-item">
-        <div class="cert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-2 5 4-2 4 2-2-5M9 11a3 3 0 1 0 6 0 3 3 0 0 0-6 0z"></path></svg></div>
-        <div class="cert-text"><div class="name">AI &amp; Cloud Internship Completion</div><div class="issuer">Edunet Foundation (AICTE)</div></div>
+      <div class="cert-card">
+        <div class="cert-card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.2 1.3 2.6-.4 1 2.4 2.4 1-.4 2.6L21.2 11l-1.4 2.3.4 2.6-2.4 1-1 2.4-2.6-.4L12 20.2l-2.2-1.3-2.6.4-1-2.4-2.4-1 .4-2.6L2.8 11l1.4-2.3-.4-2.6 2.4-1 1-2.4 2.6.4L12 2z"></path><path d="M9 12l2 2 4-4"></path></svg></div>
+        <h3>Edunet Foundation</h3>
+        <div class="cert-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <span class="subtitle">AI &amp; Cloud Internship (AICTE)</span>
+        <p>4-week AICTE-recognized internship applying IBM Watsonx and agentic AI to a real capstone project.</p>
       </div>
     </div>
   </div>
@@ -537,6 +613,26 @@
         LinkedIn
       </a>
     </div>
+
+    <div class="contact-or">— or send a message directly —</div>
+
+    <form class="contact-form" action="https://formsubmit.co/anjalipatwal817@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New message from your portfolio site">
+      <input type="hidden" name="_captcha" value="false">
+      <div class="form-row">
+        <input class="form-input" type="text" name="name" placeholder="Full Name" required>
+        <input class="form-input" type="email" name="email" placeholder="Email Address" required>
+      </div>
+      <div class="form-row">
+        <input class="form-input" type="tel" name="phone" placeholder="Phone Number">
+        <input class="form-input" type="text" name="subject" placeholder="Email Subject">
+      </div>
+      <textarea class="form-textarea" name="message" placeholder="Your Message" required></textarea>
+      <div class="form-submit-wrap">
+        <button class="form-submit" type="submit">Send Message</button>
+      </div>
+    </form>
+
     <div class="footer-note">© 2026 Anjali Patwal. Built with care.</div>
   </div>
 </section>
